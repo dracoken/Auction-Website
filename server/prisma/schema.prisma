@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["metrics"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  userID Int @id @default(autoincrement()) //primary key of the user table
+
+  username      String  @unique //this will eventually be hash values that we compare with salt added
+  password      String //this will evenetually be hash values with salting added
+  email         String  @unique //hash this as well?
+  emailVerified Boolean @default(false)
+  //if have extra time can add settings and things like profile pics
+
+  listings Listing[] //one to many relationship. One user can have many listing
+  allBids  Bid[] // one to many relationship. One user can have many bids
+  //if have time we could add a following listing system come back to later
+}
+
+model Listing {
+  listingID Int @id @default(autoincrement()) //primary key of the Listing table
+  sellerID  Int //foreign key of the user table is stored here. This is the user who is creating the listing
+
+  listCreationTimestamp   DateTime @default(now())
+  listExpirationTimestamp DateTime @default(dbgenerated("DATE_ADD(NOW(), INTERVAL 2 DAY)")) //when the auction is over
+  closedListing           String  @default("open")
+  listTitle               String
+  listDesc                String?
+  listImg                 String?  @db.Text
+  currentBid              Int      @default(0) //remove from schema to futher normalize?, we can use this value by joining the bid table  
+
+  creator   User @relation(fields: [sellerID], references: [userID]) //establishing the foreign key of the user table. sellerID holds the value of the userID feild in the user table 
+  highBider Bid? //one to one relation. A listing can only have one highbid. ? mark means this feild can be nullable
+}
+
+model Bid {
+  bidID    Int @id @default(autoincrement()) //primary key of the table of the Bid table
+  listID   Int @unique //foreign key of the listing table. represents the listing that users are bidding on.
+  bidderID Int //foreign key of the user table. represents the user who is bidding on a listing
+
+  value Int @default(0) //must be greater than 0
+
+  bidder       User    @relation(fields: [bidderID], references: [userID]) //establishing the foreign key of the user table. 
+  bidOnListing Listing @relation(fields: [listID], references: [listingID]) //establishing the foreign key of the Listing table.
+  }

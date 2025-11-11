@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+ /* DO NOT CHANGE THE @CONFIG, if this gets removed from the global css file, 
+  * then we can't use the material-react ui libaray within our react compooents. 
+  * Also do not remove/move the tailwind.config.js from the root of the frontend project. 
+  * if you do then material-react- ui libary will stop working properly since tailwind is no loner being configed to recognize their compoent attributes
+  */
+@config "../tailwind.config.js";
+
+.listingEnding
+{
+    /*position: relative;*/
+    height: 100%;
+    width: 100%;
+}
+
+@property --angle
+{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.listingEnding::after, .listingEnding::before
+{
+    --angle:0deg;
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-image: conic-gradient(from var(--angle), transparent 90%,red);
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    border-radius: 1.5rem;
+    padding: 10%;
+
+    animation: 3s ListingEndingSpinAnimation linear infinite;
+}
+
+
+.listingEnding::before
+{
+    filter: blur(0.5rem);
+    opacity: 0.5;
+}
+
+
+@keyframes ListingEndingSpinAnimation {
+    from
+    {
+        --angle:0deg;
+    }
+    to
+    {
+        --angle:360deg;
+    }
+
+}
+
+.shakeX
+{
+    /* position: absolute; */
+    height: 100%;
+    width: 100%;
+    /* background-color: aqua; */
+    animation: 0.5s ease 0.3s 1 shakeXAnimation;
+    /* animation-play-state: running; */
+}
+
+@keyframes shakeXAnimation 
+{
+    0%
+    {
+        background-color: aqua;
+        transform: translateX(0px);
+    }
+    25%
+    {
+        background-color: green;
+        transform: translateX(-10px);
+    }
+    50%
+    {
+        background-color: beige;
+        transform: translateX(10px);
+    }
+    75%
+    {
+        background-color: blue;
+        transform: translateX(-10px);
+    }
+    100%
+    {
+        background-color: blueviolet;
+        transform: translateX(0px);
+    }
+}
+
+.clumpedTogether
+{
+    display: grid;
+    grid-area: 1/1;
+    justify-items: center;
+    /* grid-template-rows: 3fr 1fr;
+    grid-template-areas: "photo main","imageDot footer"; */
+}
+
+.clumpedImageDots
+{
+    display: flex;
+    align-self: end;
+    justify-content: center;
+    translate: 0% -100%; 
+}

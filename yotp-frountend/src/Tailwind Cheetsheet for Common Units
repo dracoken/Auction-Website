@@ -1,0 +1,53 @@
+Tailwind is a bit stupid when it comes to using css unitts. which you will likely be doing	
+
+All tailwind classes should be put in the element's className attribute (class attribute if you not using react in your project)
+
+Format for all tailwind calles = ClassName-Value	Where value can be a CSS funcition or a Custom element as well as a predefine value that tailwind comes with																								
+																									
+Most of the time you will be doing 'sizeProperty[#cssunit]'	where # is the number of the unit																								
+the other option would be custom propertys which would need to be defined within the tailwind config (we dont currently have one still trying to figure out how to do that)																									
+
+viewport = size of browser window where you would see a website
+
+Tailwind Unit Abrevations (Common Ones)																									
+3xs = 3 extra small																									
+2xs = 2 extra small																									
+xs																									
+sm																									
+md																									
+lg																									
+xl																									
+2xl																									
+3xl																									
+4xl																									
+5xl																									
+6xl																									
+7xl																									
+auto																									
+px																									
+full																									
+screen																									
+dvw	= size of entire viewport's width																								
+dvh	 = size of entire viewport's height																								
+lvw																									
+lvh																									
+svw																									
+svh																									
+min																									
+max																								
+fit																								
+(<custom-property>)	fit-content;																								
+[<value>]	var(<custom-property>);																								
+	<value>							
+
+
+
+Margins
+	mx-<number> = Horizontal Margin
+	my-<number> = Vertical Margin
+
+	mt-<number>	= Top Margin
+	ml-<number> = Left Margin
+	mr-<number> = Right Margin
+	mb-<number> = Bottom Margin															
+																									
